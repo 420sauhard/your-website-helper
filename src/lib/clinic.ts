@@ -19,7 +19,7 @@ export const clinic = {
 
 // Live site origin, no trailing slash. Used for canonical links, share
 // previews and the sitemap (public/sitemap.xml must use the same origin).
-export const siteUrl = "https://YOUR-DOMAIN.com";
+export const siteUrl = "https://anitadevispine.com";
 
 export const absoluteUrl = (path: string): string => `${siteUrl}${path}`;
 

@@ -4,11 +4,6 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/*
- * Design system — Anita Devi Spine & Joints Centre
- * Clinical Blue #0284c7 / Therapeutic Teal #0d9488 / WhatsApp Green #25D366
- */
-
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -16,7 +11,6 @@
   --radius-xl: calc(var(--radius) + 4px);
   --radius-2xl: calc(var(--radius) + 8px);
   --radius-3xl: calc(var(--radius) + 12px);
-  --radius-4xl: calc(var(--radius) + 16px);
   --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
   --color-background: var(--background);
@@ -37,132 +31,95 @@
   --color-accent-soft: var(--accent-soft);
   --color-whatsapp: var(--whatsapp);
   --color-whatsapp-foreground: var(--whatsapp-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-ring-offset-background: var(--background);
-  --shadow-card: 0 1px 2px oklch(0.4 0.06 240 / 0.06), 0 12px 32px -12px oklch(0.45 0.09 240 / 0.18);
-  --shadow-lift: 0 18px 44px -16px oklch(0.45 0.1 240 / 0.32);
+  --shadow-card: 0 8px 28px -18px oklch(0.25 0.04 210 / 0.35);
+  --shadow-lift: 0 20px 45px -24px oklch(0.25 0.04 210 / 0.48);
 }
 
 :root {
-  --radius: 0.875rem;
-  --background: oklch(0.99 0.004 230);
-  --foreground: oklch(0.24 0.032 250);
+  --radius: 0.5rem;
+  --background: oklch(0.985 0.008 88);
+  --foreground: oklch(0.21 0.03 220);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.24 0.032 250);
+  --card-foreground: oklch(0.21 0.03 220);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.24 0.032 250);
-  --primary: oklch(0.588 0.146 244);
-  --primary-foreground: oklch(0.99 0.004 230);
-  --primary-deep: oklch(0.34 0.088 250);
-  --secondary: oklch(0.955 0.017 235);
-  --secondary-foreground: oklch(0.32 0.06 250);
-  --muted: oklch(0.962 0.012 235);
-  --muted-foreground: oklch(0.52 0.03 248);
-  --accent: oklch(0.585 0.098 183);
-  --accent-foreground: oklch(0.99 0.004 230);
-  --accent-soft: oklch(0.955 0.028 183);
-  --whatsapp: oklch(0.775 0.19 147);
+  --popover-foreground: oklch(0.21 0.03 220);
+  --primary: oklch(0.35 0.09 222);
+  --primary-foreground: oklch(0.98 0.01 88);
+  --primary-deep: oklch(0.29 0.07 222);
+  --secondary: oklch(0.95 0.015 88);
+  --secondary-foreground: oklch(0.28 0.04 220);
+  --muted: oklch(0.95 0.012 88);
+  --muted-foreground: oklch(0.49 0.025 220);
+  --accent: oklch(0.46 0.10 176);
+  --accent-foreground: oklch(0.98 0.01 88);
+  --accent-soft: oklch(0.93 0.04 176);
+  --whatsapp: oklch(0.76 0.18 150);
   --whatsapp-foreground: oklch(0.22 0.05 150);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.99 0.004 230);
-  --border: oklch(0.912 0.014 240);
-  --input: oklch(0.912 0.014 240);
-  --ring: oklch(0.588 0.146 244);
+  --border: oklch(0.88 0.015 88);
+  --input: oklch(0.88 0.015 88);
+  --ring: oklch(0.46 0.10 176);
 }
 
 @layer base {
-  * {
-    border-color: var(--color-border);
-  }
-
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; }
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
   }
-
-  h1,
-  h2,
-  h3,
-  h4 {
+  h1, h2, h3, h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
   }
+  ::selection { background: var(--accent-soft); color: var(--primary-deep); }
 }
 
 @utility container-page {
   margin-inline: auto;
   width: 100%;
-  max-width: 76rem;
+  max-width: 78rem;
   padding-inline: 1.25rem;
 }
-
 @utility btn-base {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border-radius: 9999px;
-  font-weight: 600;
-  font-size: 0.9375rem;
-  padding: 0.75rem 1.4rem;
-  transition:
-    transform 0.18s ease,
-    box-shadow 0.18s ease,
-    background-color 0.18s ease;
+  min-height: 2.75rem;
+  border-radius: 0.4rem;
+  padding: 0.7rem 1.05rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease, color 160ms ease;
 }
-
 @utility btn-primary {
   background-color: var(--primary);
   color: var(--primary-foreground);
   box-shadow: var(--shadow-card);
-  &:hover {
-    transform: translateY(-1px);
-    box-shadow: var(--shadow-lift);
-  }
+  &:hover { transform: translateY(-1px); box-shadow: var(--shadow-lift); }
 }
-
-
-@utility btn-accent {
-  background-color: var(--accent);
-  color: var(--accent-foreground);
-}
-
-@utility btn-whatsapp {
-  background-color: var(--whatsapp);
-  color: var(--whatsapp-foreground);
-}
-
-@utility btn-outline {
-  border: 1px solid var(--border);
-  background-color: var(--card);
-  color: var(--foreground);
-}
-
-@utility surface-card {
-  background-color: var(--card);
-  color: var(--card-foreground);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-2xl);
-  box-shadow: var(--shadow-card);
-}
-
-@utility glass-panel {
-  background-color: oklch(1 0 0 / 0.86);
-  backdrop-filter: blur(14px);
-  border: 1px solid oklch(1 0 0 / 0.5);
-  border-radius: var(--radius-3xl);
-  box-shadow: var(--shadow-lift);
-}
-
-@utility eyebrow {
-  text-transform: uppercase;
-  letter-spacing: 0.18em;
-  font-size: 0.6875rem;
-  font-weight: 700;
-}
+@utility btn-accent { background-color: var(--accent); color: var(--accent-foreground); }
+@utility btn-whatsapp { background-color: var(--whatsapp); color: var(--whatsapp-foreground); }
+@utility btn-outline { border: 1px solid var(--border); background-color: transparent; color: var(--foreground); &:hover { background-color: var(--secondary); } }
+@utility btn-dark-outline { border: 1px solid oklch(1 0 0 / 0.28); color: white; &:hover { background-color: oklch(1 0 0 / 0.1); } }
+@utility btn-light { background-color: oklch(0.98 0.01 88); color: var(--primary-deep); &:hover { background-color: white; } }
+@utility btn-youtube { background-color: #b91c1c; color: white; &:hover { background-color: #991b1b; } }
+@utility eyebrow { text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.68rem; font-weight: 800; }
+@utility surface-card { background-color: var(--card); border: 1px solid var(--border); border-radius: 0.55rem; box-shadow: var(--shadow-card); }
+@utility hero-clinic { background: linear-gradient(115deg, oklch(0.95 0.035 176) 0%, oklch(0.985 0.008 88) 55%, oklch(0.94 0.03 88) 100%); }
+@utility hero-image-frame { height: 28rem; overflow: hidden; border: 10px solid white; border-radius: 0.6rem; box-shadow: var(--shadow-lift); }
+@utility hero-note { position: absolute; right: -0.5rem; bottom: -1.5rem; width: min(18rem, 78%); background: white; border-left: 4px solid var(--accent); padding: 1rem 1.1rem; box-shadow: var(--shadow-lift); }
+@utility care-point { min-height: 11rem; border-top: 2px solid var(--border); padding: 1.25rem 0.25rem 0; }
+@utility care-index { display: block; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.18em; color: var(--accent); }
+@utility section-ink { background: var(--primary-deep); }
+@utility section-warm { background: oklch(0.95 0.025 88); }
+@utility care-pathway { background: var(--primary-deep); padding: 1.75rem; min-height: 15rem; }
+@utility fee-card { background: white; border: 1px solid var(--border); padding: 1.75rem; min-height: 12rem; }
+@utility fee-card-featured { border-top: 4px solid var(--accent); box-shadow: var(--shadow-card); }
+@utility appointment-panel { display: flex; align-items: center; justify-content: space-between; gap: 2rem; background: var(--primary-deep); padding: clamp(1.5rem, 4vw, 3.5rem); }
+@utility map-frame { overflow: hidden; border: 1px solid var(--border); background: var(--secondary); }

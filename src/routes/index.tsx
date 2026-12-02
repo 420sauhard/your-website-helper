@@ -248,7 +248,7 @@ function Home() {
           </div>
           <div className="flex flex-wrap gap-3">
             <Link to="/contact" className="btn-base btn-light"><Stethoscope className="h-4 w-4" /> Book appointment</Link>
-            <a href={`tel:+91${clinic.phones[0]}`} className="btn-base btn-dark-outline"><Phone className="h-4 w-4" /> Call ${clinic.phones[0]}</a>
+            <a href={`tel:+91${clinic.phones[0]}`} className="btn-base btn-dark-outline"><Phone className="h-4 w-4" /> Call {clinic.phones[0]}</a>
           </div>
         </div>
       </section>

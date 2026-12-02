@@ -1,18 +1,19 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
-  Activity,
+  ArrowUpRight,
   CheckCircle2,
   Clock,
+  HeartPulse,
   MapPin,
   MessageCircle,
   Phone,
   ShieldCheck,
+  Sparkles,
   Star,
   Stethoscope,
   Video,
   Youtube,
 } from "lucide-react";
-import { CloudShader } from "@/components/ui/cloud-shader";
 import { VideoCard } from "@/components/video-card";
 import { absoluteUrl, clinic, pricing, shareImage, treatments, waLink } from "@/lib/clinic";
 import { testimonialVideos } from "@/lib/media";
@@ -20,26 +21,20 @@ import { testimonialVideos } from "@/lib/media";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      {
-        title: "Anita Devi Spine & Joints Centre — Spine, Joint & Physiotherapy Care in Ghaziabad",
-      },
+      { title: "Anita Devi Spine & Joints Centre | Ghaziabad" },
       {
         name: "description",
         content:
-          "Slip disc, sciatica, spondylosis, knee arthritis & frozen shoulder treatment by Dr. Mukesh Kumar Sharma in Chander Nagar, Ghaziabad. Consultation ₹600.",
+          "Physiotherapy, spine and joint care in Chander Nagar, Ghaziabad with Dr. Mukesh Kumar Sharma.",
       },
-      {
-        property: "og:title",
-        content: "Anita Devi Spine & Joints Centre — Ghaziabad",
-      },
+      { property: "og:title", content: "Anita Devi Spine & Joints Centre | Ghaziabad" },
       {
         property: "og:description",
-        content:
-          "15 years of spine and joint rehabilitation: manual therapy, chiropractic adjustments, IFT/TENS/SWD and online consultation.",
+        content: "Personal, practical care for spine, joint and movement concerns.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: absoluteUrl("/") },
-      { property: "og:site_name", content: "Anita Devi Spine & Joints Centre" },
+      { property: "og:site_name", content: clinic.name },
       { property: "og:locale", content: "en_IN" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -52,8 +47,7 @@ const schema = {
   "@context": "https://schema.org",
   "@type": ["MedicalClinic", "LocalBusiness"],
   name: clinic.name,
-  description:
-    "Spine and joint rehabilitation, physiotherapy, chiropractic and electrotherapy centre in Chander Nagar, Ghaziabad.",
+  description: "Spine, joint and physiotherapy care in Chander Nagar, Ghaziabad.",
   url: absoluteUrl("/"),
   image: shareImage.url,
   sameAs: [clinic.youtube],
@@ -80,28 +74,16 @@ const schema = {
       opens: "16:30",
       closes: "20:00",
     },
-    {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: "Sunday",
-      opens: "10:00",
-      closes: "13:00",
-    },
+    { "@type": "OpeningHoursSpecification", dayOfWeek: "Sunday", opens: "10:00", closes: "13:00" },
   ],
-  employee: {
-    "@type": "Physician",
-    name: clinic.doctor,
-    jobTitle: "Physiotherapist & Chiropractor",
-    alumniOf: clinic.qualifications.join(", "),
-  },
+  employee: { "@type": "Person", name: clinic.doctor, jobTitle: "Lead clinician" },
 };
 
-const conditions = [
-  "Slip disc",
-  "Cervical spondylosis",
-  "Sciatica",
-  "Chronic lower back pain",
-  "Knee arthritis",
-  "Frozen shoulder",
+const carePoints = [
+  "A careful first consultation",
+  "A plan explained in plain language",
+  "Hands-on and technology-assisted care",
+  "A team that keeps your next step clear",
 ];
 
 function Home() {
@@ -112,113 +94,111 @@ function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }}
       />
 
-      {/* Hero */}
-      <section className="relative">
-        <CloudShader
-          className="min-h-[38rem]"
-          speed={0.9}
-          count={6}
-          cloudColor="#f6fbff"
-          skyTopColor="#0369a1"
-          skyBottomColor="#7dd3fc"
-        >
-          <div className="container-page py-16">
-            <div className="glass-panel max-w-2xl p-7 sm:p-10">
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1.5 text-xs font-bold text-accent">
-                  <Star className="h-3.5 w-3.5" /> 5.0 Google rating
-                </span>
-                <span className="eyebrow text-muted-foreground">{clinic.experience}</span>
-              </div>
-              <h1 className="mt-5 text-3xl leading-tight font-extrabold sm:text-5xl">
-                Move without pain again — spine &amp; joint care in Ghaziabad
-              </h1>
-              <p className="mt-4 text-base text-muted-foreground sm:text-lg">
-                {clinic.name} in Chander Nagar, Ghaziabad brings physiotherapy, acupuncture,
-                naturopathy and electrotherapy under one roof. Led by {clinic.doctor}, we treat slip
-                disc, sciatica, spondylosis and arthritis naturally — without dependence on
-                painkillers.
-              </p>
-              <div className="mt-7 flex flex-wrap gap-3">
-                <Link to="/contact" className="btn-base btn-primary">
-                  <Stethoscope className="h-4 w-4" /> Book appointment
-                </Link>
-                <a
-                  href={waLink(`Hello, I want to book an appointment at ${clinic.name}.`)}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn-base btn-whatsapp"
-                >
-                  <MessageCircle className="h-4 w-4" /> WhatsApp us
-                </a>
-                <a href={`tel:+91${clinic.phones[0]}`} className="btn-base btn-outline">
-                  <Phone className="h-4 w-4" /> {clinic.phones[0]}
-                </a>
-              </div>
-              <div className="mt-7 grid gap-3 border-t border-border pt-5 text-sm text-muted-foreground sm:grid-cols-2">
-                <p className="flex gap-2">
-                  <Clock className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                  Mon–Sat 9:30 AM–1 PM &amp; 4:30–8 PM · Sun 10 AM–1 PM
-                </p>
-                <p className="flex gap-2">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                  B-7, Chander Nagar, Surya Nagar, Ghaziabad
-                </p>
-              </div>
+      <section className="hero-clinic">
+        <div className="container-page grid items-center gap-12 py-14 lg:grid-cols-[1.05fr_0.95fr] lg:py-20">
+          <div className="max-w-2xl">
+            <p className="eyebrow text-accent">Spine · joint · movement care</p>
+            <h1 className="mt-5 max-w-xl text-4xl leading-[1.08] font-semibold tracking-tight text-foreground sm:text-6xl">
+              A steadier way back to movement.
+            </h1>
+            <p className="mt-6 max-w-xl text-lg leading-8 text-muted-foreground">
+              Personal, practical care for back, neck and joint concerns in Chander Nagar, Ghaziabad.
+              Meet {clinic.doctor} and begin with a consultation that makes the next step clear.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link to="/contact" className="btn-base btn-primary">
+                <Stethoscope className="h-4 w-4" /> Book a consultation
+              </Link>
+              <a
+                href={waLink(`Hello, I want to book an appointment at ${clinic.name}.`)}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-base btn-whatsapp"
+              >
+                <MessageCircle className="h-4 w-4" /> WhatsApp the centre
+              </a>
+            </div>
+            <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3 text-sm text-muted-foreground">
+              <span className="inline-flex items-center gap-2"><Star className="h-4 w-4 fill-current text-amber-500" /> 5.0 Google rating</span>
+              <span className="inline-flex items-center gap-2"><HeartPulse className="h-4 w-4 text-accent" /> {clinic.experience}</span>
+              <span className="inline-flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-accent" /> Clear fees</span>
             </div>
           </div>
-        </CloudShader>
-      </section>
 
-      {/* Conditions */}
-      <section className="container-page py-16">
-        <p className="eyebrow text-accent">Conditions we treat</p>
-        <h2 className="mt-2 text-2xl font-bold sm:text-3xl">
-          Relief for the pain that limits your day
-        </h2>
-        <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {conditions.map((c) => (
-            <div key={c} className="surface-card flex items-center gap-3 px-5 py-4">
-              <CheckCircle2 className="h-5 w-5 shrink-0 text-accent" />
-              <span className="font-semibold">{c}</span>
+          <div className="relative">
+            <div className="hero-image-frame">
+              <img
+                src="/media/photos/clinic-entrance-view.jpg"
+                alt="Inside Anita Devi Spine & Joints Centre"
+                className="h-full w-full object-cover"
+              />
             </div>
-          ))}
+            <div className="hero-note">
+              <p className="eyebrow text-accent">Visit the centre</p>
+              <p className="mt-2 font-display text-base font-semibold">B-7, Chander Nagar, Ghaziabad</p>
+              <p className="mt-1 text-sm text-muted-foreground">Mon–Sat · 9:30 AM–1 PM, 4:30–8 PM</p>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Treatments */}
-      <section className="bg-secondary/50 py-16">
-        <div className="container-page">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="eyebrow text-accent">Treatment modalities</p>
-              <h2 className="mt-2 text-2xl font-bold sm:text-3xl">What happens in the centre</h2>
-            </div>
-            <Link to="/treatments" className="btn-base btn-outline">
-              See all treatments
+      <section className="border-y border-border bg-card">
+        <div className="container-page grid gap-8 py-8 md:grid-cols-3">
+          <div><p className="eyebrow text-muted-foreground">Start here</p><p className="mt-2 font-display text-lg font-semibold">Tell us where it hurts and what you need.</p></div>
+          <div><p className="eyebrow text-muted-foreground">Care that fits</p><p className="mt-2 font-display text-lg font-semibold">Physiotherapy, manual therapy, acupuncture and more.</p></div>
+          <div><p className="eyebrow text-muted-foreground">Stay informed</p><p className="mt-2 font-display text-lg font-semibold">Know the fee, timing and next appointment.</p></div>
+        </div>
+      </section>
+
+      <section className="container-page py-20">
+        <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
+          <div>
+            <p className="eyebrow text-accent">A considered first visit</p>
+            <h2 className="mt-3 max-w-md text-3xl font-semibold leading-tight sm:text-4xl">
+              Care begins with listening.
+            </h2>
+            <p className="mt-5 max-w-md leading-7 text-muted-foreground">
+              Every person arrives with a different routine, history and goal. We take time to understand
+              the problem before suggesting a path forward.
+            </p>
+            <Link to="/about" className="btn-base btn-outline mt-7">
+              Meet Dr. Sharma <ArrowUpRight className="h-4 w-4" />
             </Link>
           </div>
-          <div className="mt-8 grid gap-5 md:grid-cols-2">
-            {treatments.map((t) => (
-              <article key={t.slug} className="surface-card p-6">
-                <div className="flex items-center gap-3">
-                  {t.slug === "tele-health" ? (
-                    <Video className="h-5 w-5 text-primary" />
-                  ) : (
-                    <Activity className="h-5 w-5 text-primary" />
-                  )}
-                  <h3 className="font-display text-lg font-bold">{t.title}</h3>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {carePoints.map((point, index) => (
+              <div key={point} className="care-point">
+                <span className="care-index">0{index + 1}</span>
+                <CheckCircle2 className="h-5 w-5 text-accent" />
+                <p className="mt-3 font-display text-lg font-semibold">{point}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section-ink py-20">
+        <div className="container-page">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div className="max-w-xl">
+              <p className="eyebrow text-teal-200">Care pathways</p>
+              <h2 className="mt-3 text-3xl font-semibold leading-tight text-white sm:text-4xl">
+                Support for the way you move through the day.
+              </h2>
+            </div>
+            <Link to="/treatments" className="btn-base btn-dark-outline">View all treatments <ArrowUpRight className="h-4 w-4" /></Link>
+          </div>
+          <div className="mt-10 grid gap-px overflow-hidden border border-white/10 bg-white/10 md:grid-cols-2">
+            {treatments.map((treatment) => (
+              <article key={treatment.slug} className="care-pathway">
+                <div className="flex items-center justify-between">
+                  {treatment.slug === "tele-health" ? <Video className="h-5 w-5 text-teal-200" /> : <Sparkles className="h-5 w-5 text-teal-200" />}
+                  <span className="text-xs font-semibold tracking-[0.18em] text-white/45">CARE 0{treatments.indexOf(treatment) + 1}</span>
                 </div>
-                <p className="mt-3 text-sm text-muted-foreground">{t.conditions}</p>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {t.modalities.map((m) => (
-                    <span
-                      key={m}
-                      className="rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent"
-                    >
-                      {m}
-                    </span>
-                  ))}
+                <h3 className="mt-8 font-display text-xl font-semibold text-white">{treatment.title}</h3>
+                <p className="mt-3 text-sm leading-6 text-white/65">{treatment.conditions}</p>
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {treatment.modalities.map((modality) => <span key={modality} className="rounded-full border border-white/15 px-3 py-1 text-xs text-white/70">{modality}</span>)}
                 </div>
               </article>
             ))}
@@ -226,110 +206,57 @@ function Home() {
         </div>
       </section>
 
-      {/* Pricing */}
-      <section className="container-page py-16">
-        <p className="eyebrow text-accent">Transparent fees</p>
-        <h2 className="mt-2 text-2xl font-bold sm:text-3xl">No hidden charges</h2>
-        <div className="mt-8 grid gap-5 md:grid-cols-3">
-          {pricing.map((p) => (
-            <div
-              key={p.label}
-              className={`surface-card p-7 ${p.featured ? "ring-2 ring-primary" : ""}`}
-            >
-              {p.featured ? (
-                <span className="eyebrow text-primary">Most chosen</span>
-              ) : (
-                <span className="eyebrow text-muted-foreground">{p.label}</span>
-              )}
-              <p className="mt-3 font-display text-4xl font-extrabold text-primary-deep">
-                {p.price}
-              </p>
-              <p className="mt-1 font-semibold">{p.label}</p>
-              <p className="mt-2 text-sm text-muted-foreground">{p.detail}</p>
+      <section className="container-page py-20">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div><p className="eyebrow text-accent">Fees</p><h2 className="mt-3 text-3xl font-semibold sm:text-4xl">Simple to understand. Easy to plan.</h2></div>
+          <Link to="/pricing" className="btn-base btn-outline">See full fee list <ArrowUpRight className="h-4 w-4" /></Link>
+        </div>
+        <div className="mt-10 grid gap-4 md:grid-cols-3">
+          {pricing.map((item) => (
+            <div key={item.label} className={`fee-card ${item.featured ? "fee-card-featured" : ""}`}>
+              {item.featured && <p className="eyebrow text-accent">Most chosen</p>}
+              <p className="mt-2 text-sm font-semibold text-muted-foreground">{item.label}</p>
+              <p className="mt-4 font-display text-4xl font-semibold text-primary-deep">{item.price}</p>
+              <p className="mt-3 text-sm leading-6 text-muted-foreground">{item.detail}</p>
             </div>
           ))}
         </div>
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-          <p className="flex items-center gap-2 text-sm text-muted-foreground">
-            <ShieldCheck className="h-4 w-4 shrink-0 text-accent" /> Fees confirmed by the centre.
-            All payments are made in advance.
-          </p>
-          <Link to="/pricing" className="btn-base btn-outline">
-            See all treatment charges
-          </Link>
-        </div>
+        <p className="mt-5 flex items-center gap-2 text-sm text-muted-foreground"><ShieldCheck className="h-4 w-4 text-accent" /> Fees are confirmed by the centre. Payments are made in advance.</p>
       </section>
 
-      {/* Testimonials */}
-      <section aria-labelledby="testimonials-heading" className="py-16">
+      <section className="section-warm py-20">
         <div className="container-page">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="eyebrow text-accent">Client testimonials</p>
-              <h2 id="testimonials-heading" className="mt-2 text-2xl font-bold sm:text-3xl">
-                Hear it from our patients
-              </h2>
-              <p className="mt-2 max-w-2xl text-muted-foreground">
-                Real patients of {clinic.name} talk about their treatment and recovery.
-              </p>
-            </div>
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div><p className="eyebrow text-accent">Patient voices</p><h2 className="mt-3 text-3xl font-semibold sm:text-4xl">Hear from people who visited the centre.</h2></div>
             <div className="flex flex-wrap gap-3">
-              <Link to="/gallery" className="btn-base btn-outline">
-                View gallery
-              </Link>
-              <a
-                href={clinic.youtube}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-base bg-[#ff0000] text-white hover:bg-[#d90000]"
-              >
-                <Youtube className="h-4 w-4" aria-hidden="true" /> YouTube channel
-              </a>
+              <Link to="/gallery" className="btn-base btn-outline">View gallery</Link>
+              <a href={clinic.youtube} target="_blank" rel="noopener noreferrer" className="btn-base btn-youtube"><Youtube className="h-4 w-4" /> YouTube channel</a>
             </div>
           </div>
-          <ul className="-mx-4 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 lg:grid-cols-4">
-            {testimonialVideos.map((v) => (
-              <li key={v.src} className="w-[72%] shrink-0 snap-start sm:w-auto">
-                <VideoCard video={v} />
-              </li>
-            ))}
+          <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {testimonialVideos.map((video) => <li key={video.src}><VideoCard video={video} /></li>)}
           </ul>
-          <p className="mt-3 text-center text-xs text-muted-foreground sm:hidden">
-            Swipe to see more →
-          </p>
         </div>
       </section>
 
-      {/* Location */}
-      <section className="bg-secondary/50 py-16">
-        <div className="container-page grid gap-8 lg:grid-cols-2">
-          <div>
-            <p className="eyebrow text-accent">Find us</p>
-            <h2 className="mt-2 text-2xl font-bold sm:text-3xl">Walk-in centre in Chander Nagar</h2>
-            <p className="mt-4 text-muted-foreground">{clinic.address}</p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <a
-                href={clinic.mapsDirections}
-                target="_blank"
-                rel="noreferrer"
-                className="btn-base btn-primary"
-              >
-                <MapPin className="h-4 w-4" /> Get directions
-              </a>
-              <Link to="/contact" className="btn-base btn-accent">
-                Online consultation
-              </Link>
-            </div>
+      <section className="container-page py-20">
+        <div className="appointment-panel">
+          <div className="max-w-xl">
+            <p className="eyebrow text-teal-200">Make the first step</p>
+            <h2 className="mt-3 text-3xl font-semibold text-white sm:text-4xl">Ready to talk through what is bothering you?</h2>
+            <p className="mt-4 leading-7 text-white/70">Call the centre, send a WhatsApp message or choose a consultation time online.</p>
           </div>
-          <div className="overflow-hidden rounded-3xl border border-border shadow-card">
-            <iframe
-              title="Centre location on Google Maps"
-              src={clinic.mapsEmbed}
-              className="h-80 w-full"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
+          <div className="flex flex-wrap gap-3">
+            <Link to="/contact" className="btn-base btn-light"><Stethoscope className="h-4 w-4" /> Book appointment</Link>
+            <a href={`tel:+91${clinic.phones[0]}`} className="btn-base btn-dark-outline"><Phone className="h-4 w-4" /> Call ${clinic.phones[0]}</a>
           </div>
+        </div>
+      </section>
+
+      <section className="border-t border-border bg-card py-16">
+        <div className="container-page grid gap-10 lg:grid-cols-2 lg:items-center">
+          <div><p className="eyebrow text-accent">Find the centre</p><h2 className="mt-3 text-3xl font-semibold sm:text-4xl">Visit us in Chander Nagar.</h2><p className="mt-4 max-w-lg leading-7 text-muted-foreground">{clinic.address}</p><p className="mt-4 flex items-center gap-2 text-sm text-muted-foreground"><Clock className="h-4 w-4 text-accent" /> Mon–Sat 9:30 AM–1 PM & 4:30–8 PM · Sun 10 AM–1 PM</p><div className="mt-7 flex flex-wrap gap-3"><a href={clinic.mapsDirections} target="_blank" rel="noreferrer" className="btn-base btn-primary"><MapPin className="h-4 w-4" /> Get directions</a><Link to="/contact" className="btn-base btn-outline">Online consultation</Link></div></div>
+          <div className="map-frame"><iframe title="Centre location on Google Maps" src={clinic.mapsEmbed} className="h-80 w-full" loading="lazy" referrerPolicy="no-referrer-when-downgrade" /></div>
         </div>
       </section>
     </>
